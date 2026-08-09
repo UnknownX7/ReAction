@@ -140,6 +140,14 @@ public class KardionPronoun : IGamePronoun
     public unsafe GameObject* GetGameObject() => DalamudApi.ObjectTable.LocalPlayer is { } p ? PronounHelpers.GetPartyMemberByStatus(2605, p.EntityId) : null;
 }
 
+public class GalvanizePronoun : IGamePronoun
+{
+    public string Name => "Galvanize Target";
+    public string Placeholder => "<galvanize>";
+    public uint ID => 10_101;
+    public unsafe GameObject* GetGameObject() => DalamudApi.ObjectTable.LocalPlayer is { } p ? PronounHelpers.GetPartyMemberByStatus(297, p.EntityId) : null;
+}
+
 public class TankPronoun : IGamePronoun
 {
     public string Name => "Tank";
